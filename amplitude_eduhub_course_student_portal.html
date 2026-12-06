@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplitude Eduhub — Course &amp; Student Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-in {
+      animation: slideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">Amplitude Eduhub</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">EdTech Portal</span>
+            </div>
+            <p class="text-xs text-slate-500">Course Content, PDF Notes, Live Meet &amp; Student IDs</p>
+          </div>
+        </div>
+
+        <!-- Contact Strip & Role Switcher -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+            <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <a href="tel:9045261027" class="font-mono font-bold text-emerald-900 hover:underline">9045261027</a>
+            <button type="button" onclick="copyTextToClipboard('9045261027', 'Amplitude Eduhub contact number 9045261027 copied!')" title="Copy contact number 9045261027" class="p-0.5 rounded hover:bg-emerald-100 text-emerald-700 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200" role="tablist">
+            <button id="btn-mode-teacher" onclick="switchAppMode('teacher')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+              </svg>
+              <span>Teacher Admin</span>
+            </button>
+            <button id="btn-mode-student" onclick="switchAppMode('student')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+              </svg>
+              <span>Student Portal</span>
+            </button>
+          </div>
+
+          <button onclick="openResetConfirmModal()" title="Reset Demo Data" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: TEACHER ADMIN DASHBOARD                           -->
+    <!-- ========================================================= -->
+    <section id="view-teacher" class="space-y-6">
+      <!-- Top Stats Overview -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="teacher-stats-bar">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Teacher Sub-Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-courses" onclick="switchTeacherTab('courses')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span>Courses &amp; Study Material</span>
+          </button>
+          <button id="tab-students" onclick="switchTeacherTab('students')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+            </svg>
+            <span>Student IDs &amp; Allotment</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openCreateCourseModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>New Course</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: COURSES & CONTENT MANAGER -->
+      <div id="teacher-subview-courses" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Course List -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Your Courses</h2>
+            <span id="course-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span>
+          </div>
+          <div id="teacher-course-list" class="space-y-3">
+            <!-- Course Cards rendered here -->
+          </div>
+        </div>
+
+        <!-- Right Column: Selected Course Workspace -->
+        <div class="lg:col-span-8" id="teacher-course-workspace">
+          <!-- Selected Course Details, Google Meet Live Link, PDFs, Notes rendered here -->
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: STUDENT ID GENERATOR & ALLOTMENT -->
+      <div id="teacher-subview-students" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Create & Allot Student ID Form -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Generate &amp; Allot Student ID</h2>
+                  <p class="text-xs text-slate-500">Create a unique login ID and assign courses</p>
+                </div>
+              </div>
+
+              <form id="form-create-student" onsubmit="handleCreateStudent(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name *</label>
+                  <input type="text" id="stu-name" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Roll No. / Contact (Optional)</label>
+                    <input type="text" id="stu-contact" placeholder="e.g., Roll 14 / 98765..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ID Prefix</label>
+                    <select id="stu-prefix" onchange="refreshPreviewStudentId()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="PHY-10">PHY-10 (Class 10)</option>
+                      <option value="PHY-12">PHY-12 (Class 12)</option>
+                      <option value="STU-2026">STU-2026 (General)</option>
+                      <option value="SCI">SCI (Science Batch)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Live Unique ID Preview Box -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Generated Unique ID</span>
+                    <span id="preview-student-id" class="font-mono text-base font-bold text-indigo-700 tracking-wide">PHY-10-4921</span>
+                  </div>
+                  <button type="button" onclick="refreshPreviewStudentId()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors">
+                    Regenerate
+                  </button>
+                </div>
+
+                <!-- Course Selection Checkboxes -->
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Allot Courses to Student *</label>
+                  <div id="student-course-checkboxes" class="space-y-2 max-h-44 overflow-y-auto custom-scrollbar p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition-all flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                  </svg>
+                  <span>Allot Student ID &amp; Enroll</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Allotted Students Directory -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Enrolled Students &amp; Allotted IDs</h2>
+                  <p class="text-xs text-slate-500">Share the unique ID with students so they can access courses &amp; Meet links</p>
+                </div>
+                <input type="text" id="student-search-input" oninput="renderStudentsDirectory()" placeholder="Search name or ID..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-52" />
+              </div>
+
+              <div id="students-directory-list" class="space-y-3">
+                <!-- Student ID cards rendered here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: STUDENT PORTAL (JOIN VIA UNIQUE ID)               -->
+    <!-- ========================================================= -->
+    <section id="view-student" class="hidden">
+      <!-- State A: Student Login Screen -->
+      <div id="student-login-screen" class="max-w-md mx-auto my-6 sm:my-12">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="text-center space-y-2">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto border border-indigo-100">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+              </svg>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Amplitude Eduhub</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Student Classroom Login</h1>
+            <p class="text-sm text-slate-500">Enter the Unique Student ID allotted by your teacher to access PDFs, notes, and live Google Meet classes.</p>
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+              <span>Helpdesk:</span>
+              <a href="tel:9045261027" class="font-mono font-bold text-indigo-700 hover:underline">9045261027</a>
+              <button type="button" onclick="copyTextToClipboard('9045261027', 'Amplitude Eduhub contact number 9045261027 copied!')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Unique Student ID</label>
+              <input type="text" id="student-login-id-input" required placeholder="e.g., PHY-10-4821" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono text-base font-bold uppercase tracking-wider text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            </div>
+
+            <div id="student-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 text-center">
+              Invalid or inactive Student ID. Please check with your teacher.
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition-all">
+              Join Classroom &rarr;
+            </button>
+          </form>
+
+          <!-- Quick Demo Student IDs for Instant Testing -->
+          <div class="pt-4 border-t border-slate-100 space-y-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 text-center">Quick Test — Click an Allotted ID</p>
+            <div id="demo-student-id-chips" class="flex flex-wrap justify-center gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- State B: Logged-In Student Dashboard -->
+      <div id="student-dashboard-screen" class="hidden space-y-6">
+        <!-- Student Welcome Header -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div id="stu-dash-avatar" class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+              AS
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="stu-dash-name" class="text-lg sm:text-xl font-extrabold text-slate-900">Student Name</h1>
+                <span id="stu-dash-id-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono text-xs font-bold">PHY-10-4821</span>
+              </div>
+              <p id="stu-dash-meta" class="text-xs sm:text-sm text-slate-500 mt-0.5">Enrolled in 2 Courses</p>
+            </div>
+          </div>
+
+          <button onclick="logoutStudent()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+            </svg>
+            <span>Switch Student ID</span>
+          </button>
+        </div>
+
+        <!-- Course Selector Pills (if student is enrolled in multiple courses) -->
+        <div id="stu-course-pills" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Active Student Course Content -->
+        <div id="stu-active-course-view" class="space-y-6">
+          <!-- Live Meet Banner, PDFs, Notes rendered here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PORTAL FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div>
+        <span class="font-bold text-slate-900">Amplitude Eduhub</span>
+        <span class="mx-2 text-slate-300">&bull;</span>
+        <span>Bhartiya Colony, Muzaffarnagar, UP</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-slate-500">Contact / Admissions:</span>
+        <a href="tel:9045261027" class="font-mono font-bold text-indigo-700 hover:underline">9045261027</a>
+        <button type="button" onclick="copyTextToClipboard('9045261027', 'Amplitude Eduhub contact number 9045261027 copied!')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700 transition-colors">
+          Copy Number
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (Create Course, Upload PDF, Add Note, PDF Viewer)  -->
+  <!-- ========================================================= -->
+
+  <!-- Modal 1: Create / Edit Course -->
+  <div id="modal-course" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4 animate-slide-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-course-title" class="text-lg font-bold text-slate-900">Create New Course</h3>
+        <button onclick="closeModal('modal-course')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="form-course" onsubmit="handleSaveCourse(event)" class="space-y-4">
+        <input type="hidden" id="course-edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Course Title *</label>
+          <input type="text" id="course-title" required placeholder="e.g., Class 10 Physics — Electricity & Magnetism" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Class / Batch *</label>
+            <input type="text" id="course-batch" required placeholder="e.g., Class 10 Board Batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subject *</label>
+            <input type="text" id="course-subject" required placeholder="e.g., Physics" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Course Description</label>
+          <textarea id="course-desc" rows="2" placeholder="Brief overview of syllabus, chapters, and goals..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-800 font-semibold text-xs">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <span>Google Meet Live Class Details</span>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Google Meet Link</label>
+            <input type="url" id="course-meet-link" placeholder="https://meet.google.com/abc-defg-hij" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Next Class Topic</label>
+              <input type="text" id="course-meet-topic" placeholder="e.g., Domestic Circuits & Fuse" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Schedule / Time</label>
+              <input type="text" id="course-meet-time" placeholder="e.g., Mon & Wed, 6:00 PM" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-course')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Save Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Upload / Attach PDF -->
+  <div id="modal-pdf" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4 animate-slide-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Upload or Attach PDF Material</h3>
+        <button onclick="closeModal('modal-pdf')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Toggle Local File vs Google Drive Link -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+        <button type="button" id="pdf-source-tab-file" onclick="switchPdfSourceType('file')" class="py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs">
+          Upload Local PDF File
+        </button>
+        <button type="button" id="pdf-source-tab-drive" onclick="switchPdfSourceType('drive')" class="py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">
+          Attach Google Drive Link
+        </button>
+      </div>
+
+      <form id="form-add-pdf" onsubmit="handleSavePdf(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">PDF Document Title *</label>
+          <input type="text" id="pdf-title" required placeholder="e.g., Chapter 12 Electricity Formula Sheet & Notes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <!-- Local File Upload Input -->
+        <div id="pdf-input-file-wrapper" class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-700">Choose PDF File (up to 2.5 MB for browser storage)</label>
+          <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-indigo-300 rounded-2xl cursor-pointer bg-indigo-50/40 hover:bg-indigo-50 transition-colors p-3 text-center">
+            <svg class="w-7 h-7 text-indigo-500 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span id="pdf-file-chosen-label" class="text-xs font-semibold text-indigo-700">Click to select a .PDF file from your device</span>
+            <span class="text-[11px] text-slate-500 mt-0.5">For larger files, use the Google Drive Link tab</span>
+            <input type="file" id="pdf-file-input" accept="application/pdf" onchange="handleFileSelected(event)" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Google Drive Link Input -->
+        <div id="pdf-input-drive-wrapper" class="hidden space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-700">Google Drive Shareable PDF Link *</label>
+          <input type="url" id="pdf-drive-url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-[11px] text-slate-500">Tip: Set Drive sharing to <strong>"Anyone with the link &rarr; Viewer"</strong> so all enrolled students can download it.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Description / Topic Tag</label>
+          <input type="text" id="pdf-desc" placeholder="e.g., Includes solved NCERT numericals & diagrams" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-pdf')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Add PDF to Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Study Content / Class Note -->
+  <div id="modal-note" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4 animate-slide-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Add Study Content / Homework Note</h3>
+        <button onclick="closeModal('modal-note')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveNote(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Heading / Topic *</label>
+            <input type="text" id="note-title" required placeholder="e.g., Important Formula Recap & Homework" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tag</label>
+            <select id="note-tag" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Study Note">Study Note</option>
+              <option value="Homework">Homework</option>
+              <option value="Announcement">Announcement</option>
+              <option value="Formula Sheet">Formula Sheet</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Content / Instructions *</label>
+          <textarea id="note-body" rows="5" required placeholder="Write key points, derivations, homework questions, or instructions for students..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-note')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Publish Content</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Edit Student Course Allotment -->
+  <div id="modal-edit-student" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 animate-slide-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Manage Course Allotment</h3>
+          <p id="edit-stu-subtitle" class="text-xs text-slate-500 font-mono">PHY-10-4821</p>
+        </div>
+        <button onclick="closeModal('modal-edit-student')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="handleUpdateStudentCourses(event)" class="space-y-4">
+        <input type="hidden" id="edit-stu-id" />
+        <div id="edit-stu-course-checkboxes" class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-edit-student')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Update Enrollment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Built-in PDF / Document Preview Modal -->
+  <div id="modal-pdf-preview" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full h-[88vh] flex flex-col overflow-hidden animate-slide-in">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+        <div class="min-w-0 pr-3">
+          <h3 id="preview-pdf-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Document Preview</h3>
+          <p id="preview-pdf-meta" class="text-xs text-slate-500 truncate">PDF Material</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="preview-pdf-download-btn" href="#" download="document.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            <span>Download / Open</span>
+          </a>
+          <button onclick="closeModal('modal-pdf-preview')" class="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="preview-pdf-body" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-4">
+        <!-- Iframe or summary preview injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Confirm Reset Demo Data -->
+  <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4 animate-slide-in">
+      <h3 class="text-base font-bold text-slate-900">Reset to Default Demo Data?</h3>
+      <p class="text-xs sm:text-sm text-slate-600">This will restore the sample Physics courses, PDF notes, Google Meet links, and default Student IDs.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-reset-confirm')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="confirmResetDemoData()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    const STORAGE_KEY = 'amplitude_eduhub_portal_v1';
+
+    // Default realistic Physics educator data
+    const DEFAULT_DATA = {
+      courses: [
+        {
+          id: 'crs-phy-10',
+          title: 'Class 10 Physics — Electricity & Domestic Circuits',
+          batch: 'Class 10 Board Mastery',
+          subject: 'Physics',
+          description: 'Complete NCERT + Board Exam preparation covering Ohm’s Law, Joule’s Heating Effect, Electric Fuse, Parallel Domestic Wiring, and Numericals.',
+          meetLink: 'https://meet.google.com/phy-10-live',
+          meetTopic: 'Domestic Circuits, Live/Earth Wire & Fuse Numericals',
+          meetTime: 'Today, 6:30 PM IST',
+          pdfs: [
+            {
+              id: 'pdf-101',
+              title: 'Electric Fuse & Domestic Circuits — Class 10 Summary Notes.pdf',
+              sourceType: 'sample',
+              url: '',
+              fileSize: '420 KB',
+              desc: 'Comparison table of Fuse vs Nichrome, Overload vs Short Circuit, and Parallel Wiring.',
+              uploadedAt: 'Dec 05, 2026',
+              sampleContent: `CLASS 10 PHYSICS — ELECTRIC FUSE & DOMESTIC CIRCUITS\n\n1. Why Domestic Circuits are in Parallel:\n- Every appliance receives full supply voltage (220 V / 230 V AC).\n- Each appliance has an independent ON/OFF switch.\n- If one appliance fails, other appliances keep working normally.\n\n2. Electric Fuse Properties:\n- Working Principle: Heating effect of electric current (H = I²Rt).\n- Resistivity: High (generates heat rapidly).\n- Melting Point: Low (melts before copper house wiring overheats).\n- Connection: Always connected in SERIES with the LIVE wire.`
+            },
+            {
+              id: 'pdf-102',
+              title: 'Joule’s Law of Heating — 25 Board Numericals Worksheet.pdf',
+              sourceType: 'drive',
+              url: 'https://drive.google.com/',
+              fileSize: 'Google Drive PDF',
+              desc: 'Step-by-step solved numericals on H = I²Rt, electric power P = VI, and fuse rating.',
+              uploadedAt: 'Dec 06, 2026'
+            }
+          ],
+          notes: [
+            {
+              id: 'note-101',
+              title: 'Homework Before Tonight’s Google Meet Class',
+              tag: 'Homework',
+              body: 'Revise the difference between Live wire (Brown/Red), Neutral wire (Blue/Black), and Earth wire (Green). Solve Questions 1 to 10 from the uploaded worksheet and keep your doubts ready for the live session!',
+              createdAt: 'Dec 06, 2026'
+            },
+            {
+              id: 'note-102',
+              title: 'Quick Formula Recap — Electricity',
+              tag: 'Formula Sheet',
+              body: '• Ohm’s Law: V = I × R\n• Resistance: R = ρ × (l / A)\n• Joule’s Heating: H = I² R t = V I t = (V² / R) t\n• Safe Fuse Rating: I = P / V (choose slightly higher standard rating)',
+              createdAt: 'Dec 04, 2026'
+            }
+          ]
+        },
+        {
+          id: 'crs-phy-12',
+          title: 'Class 12 Physics — Alternating Current & Transformers',
+          batch: 'Class 12 Board + JEE/NEET',
+          subject: 'Physics',
+          description: 'In-depth lectures on Electromagnetic Induction, Mutual Inductance, Step-Up & Step-Down Transformers, Energy Losses, and Investigatory Project guidance.',
+          meetLink: 'https://meet.google.com/phy-12-ac',
+          meetTopic: 'Transformer Energy Losses & Transformation Ratio Derivations',
+          meetTime: 'Tomorrow, 5:00 PM IST',
+          pdfs: [
+            {
+              id: 'pdf-201',
+              title: 'Study of an Electric Transformer — Complete Investigatory Project.pdf',
+              sourceType: 'sample',
+              url: '',
+              fileSize: '680 KB',
+              desc: 'Full project report with History, Core Structure, Mutual Induction Principle, Formulae & Energy Loss Reduction.',
+              uploadedAt: 'Dec 06, 2026',
+              sampleContent: `CLASS 12 PHYSICS PROJECT — ELECTRIC TRANSFORMER\n\n1. Principle:\nWorks on Mutual Induction: When alternating voltage is applied to the primary coil, a changing magnetic flux links with the secondary coil and induces an EMF (Vs / Vp = Ns / Np = K).\n\n2. Reduction of Energy Losses:\n- Copper Loss (I²R): Use thick annealed copper wire.\n- Eddy Current Loss: Use laminated soft-iron core insulated with varnish.\n- Hysteresis Loss: Use silicon steel (narrow B-H loop).\n- Flux Leakage: Wind primary and secondary coils concentrically on the same limb.`
+            }
+          ],
+          notes: [
+            {
+              id: 'note-201',
+              title: 'Important Viva Voce Tip on Transformers',
+              tag: 'Study Note',
+              body: 'Remember: A transformer NEVER works on steady DC because dΦ/dt = 0, so no EMF is induced in the secondary coil—and the primary coil may burn due to low DC resistance!',
+              createdAt: 'Dec 06, 2026'
+            }
+          ]
+        }
+      ],
+      students: [
+        {
+          id: 'PHY-10-4821',
+          name: 'Aarav Sharma',
+          contact: 'Roll No. 12 • Class 10-A',
+          courseIds: ['crs-phy-10'],
+          active: true,
+          createdAt: 'Dec 01, 2026'
+        },
+        {
+          id: 'PHY-12-7390',
+          name: 'Ananya Verma',
+          contact: 'Roll No. 05 • Class 12-B',
+          courseIds: ['crs-phy-12', 'crs-phy-10'],
+          active: true,
+          createdAt: 'Dec 02, 2026'
+        }
+      ]
+    };
+
+    // State
+    let appState = loadAppState();
+    let activeMode = 'teacher'; // 'teacher' | 'student'
+    let activeTeacherTab = 'courses'; // 'courses' | 'students'
+    let selectedCourseId = appState.courses[0]?.id || null;
+    let loggedInStudentId = null;
+    let selectedStudentCourseId = null;
+    let pdfSourceType = 'file'; // 'file' | 'drive'
+    let pendingUploadedFile = null;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.courses) && Array.isArray(parsed.students)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage limit reached! For large PDFs, attach a Google Drive link instead.', 'error');
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+        ? 'bg-slate-800 text-white'
+        : 'bg-emerald-600 text-white';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 animate-slide-in ${colors}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Clipboard helper safe for sandboxed iframes
+    function copyTextToClipboard(text, successMsg = 'Copied to clipboard!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Unable to copy automatically. Please copy manually.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Mode Switching (Teacher Admin vs Student Portal)
+    function switchAppMode(mode) {
+      activeMode = mode;
+      const btnTeacher = document.getElementById('btn-mode-teacher');
+      const btnStudent = document.getElementById('btn-mode-student');
+      const viewTeacher = document.getElementById('view-teacher');
+      const viewStudent = document.getElementById('view-student');
+
+      if (mode === 'teacher') {
+        btnTeacher.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs';
+        btnStudent.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        viewTeacher.classList.remove('hidden');
+        viewStudent.classList.add('hidden');
+        renderTeacherDashboard();
+      } else {
+        btnStudent.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs';
+        btnTeacher.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        viewStudent.classList.remove('hidden');
+        viewTeacher.classList.add('hidden');
+        renderStudentPortal();
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      activeTeacherTab = tab;
+      const tabCourses = document.getElementById('tab-courses');
+      const tabStudents = document.getElementById('tab-students');
+      const subCourses = document.getElementById('teacher-subview-courses');
+      const subStudents = document.getElementById('teacher-subview-students');
+
+      if (tab === 'courses') {
+        tabCourses.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-2';
+        tabStudents.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all flex items-center gap-2';
+        subCourses.classList.remove('hidden');
+        subStudents.classList.add('hidden');
+      } else {
+        tabStudents.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-xs transition-all flex items-center gap-2';
+        tabCourses.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all flex items-center gap-2';
+        subStudents.classList.remove('hidden');
+        subCourses.classList.add('hidden');
+        refreshPreviewStudentId();
+        renderStudentCourseCheckboxes();
+        renderStudentsDirectory();
+      }
+    }
+
+    // =========================================================
+    // RENDER TEACHER DASHBOARD
+    // =========================================================
+    function renderTeacherDashboard() {
+      renderTeacherStats();
+      renderCourseList();
+      renderSelectedCourseWorkspace();
+      if (activeTeacherTab === 'students') {
+        renderStudentCourseCheckboxes();
+        renderStudentsDirectory();
+      }
+    }
+
+    function renderTeacherStats() {
+      const totalCourses = appState.courses.length;
+      const totalPdfs = appState.courses.reduce((acc, c) => acc + c.pdfs.length, 0);
+      const totalNotes = appState.courses.reduce((acc, c) => acc + c.notes.length, 0);
+      const activeStudents = appState.students.filter(s => s.active).length;
+
+      document.getElementById('teacher-stats-bar').innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Active Courses</p>
+            <p class="text-xl font-extrabold text-slate-900">${totalCourses}</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">PDFs &amp; Notes</p>
+            <p class="text-xl font-extrabold text-slate-900">${totalPdfs + totalNotes}</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Allotted Student IDs</p>
+            <p class="text-xl font-extrabold text-slate-900">${activeStudents}</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Live Meet Rooms</p>
+            <p class="text-xl font-extrabold text-slate-900">${appState.courses.filter(c => c.meetLink).length}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCourseList() {
+      const container = document.getElementById('teacher-course-list');
+      document.getElementById('course-count-badge').textContent = appState.courses.length;
+
+      if (!appState.courses.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-700">No courses created yet</p>
+            <p class="text-xs text-slate-500">Click "New Course" to create your first class.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!selectedCourseId || !appState.courses.some(c => c.id === selectedCourseId)) {
+        selectedCourseId = appState.courses[0].id;
+      }
+
+      container.innerHTML = appState.courses.map(course => {
+        const isSelected = course.id === selectedCourseId;
+        const enrolledCount = appState.students.filter(s => s.courseIds.includes(course.id)).length;
+        return `
+          <div onclick="selectCourse('${course.id}')" class="cursor-pointer rounded-2xl p-4 border transition-all ${
+            isSelected
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-slate-50/70'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                isSelected ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700'
+              }">${escapeHtml(course.batch)}</span>
+              <span class="text-[11px] font-medium ${isSelected ? 'text-indigo-100' : 'text-slate-400'}">
+                ${enrolledCount} Student${enrolledCount === 1 ? '' : 's'}
+              </span>
+            </div>
+            <h3 class="font-bold text-sm sm:text-base leading-snug">${escapeHtml(course.title)}</h3>
+            <div class="flex items-center gap-3 mt-3 pt-2.5 border-t ${isSelected ? 'border-white/15 text-indigo-100' : 'border-slate-100 text-slate-500'} text-xs">
+              <span>${course.pdfs.length} PDF${course.pdfs.length === 1 ? '' : 's'}</span>
+              <span>&bull;</span>
+              <span>${course.notes.length} Note${course.notes.length === 1 ? '' : 's'}</span>
+              ${course.meetLink ? `<span class="ml-auto inline-flex items-center gap-1 font-semibold ${isSelected ? 'text-emerald-200' : 'text-emerald-600'}">&bull; Meet Ready</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCourse(courseId) {
+      selectedCourseId = courseId;
+      renderCourseList();
+      renderSelectedCourseWorkspace();
+    }
+
+    function renderSelectedCourseWorkspace() {
+      const container = document.getElementById('teacher-course-workspace');
+      const course = appState.courses.find(c => c.id === selectedCourseId);
+
+      if (!course) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-slate-500 text-sm">Select or create a course to upload PDFs, add content, and manage Google Meet links.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const enrolledStudents = appState.students.filter(s => s.courseIds.includes(course.id));
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <!-- Course Header -->
+          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(course.batch)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(course.subject)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Amplitude Eduhub &bull; <a href="tel:9045261027" class="font-mono font-bold hover:underline">9045261027</a></span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">${escapeHtml(course.title)}</h2>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(course.description || 'No description provided.')}</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="openEditCourseModal('${course.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                Edit Course
+              </button>
+              <button onclick="deleteCourse('${course.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors">
+                Delete
+              </button>
+            </div>
+          </div>
+
+          <!-- Google Meet Live Class Control Card -->
+          <div class="p-5 sm:p-6 bg-gradient-to-r from-emerald-50/90 to-teal-50/70 border-b border-emerald-100">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Google Meet Live Class</span>
+                </div>
+                <p class="text-sm font-bold text-slate-900">${escapeHtml(course.meetTopic || 'Live Interactive Session')}</p>
+                <p class="text-xs text-slate-600">
+                  Schedule: <strong>${escapeHtml(course.meetTime || 'Not scheduled')}</strong>
+                  ${course.meetLink ? ` &bull; <span class="font-mono text-emerald-700">${escapeHtml(course.meetLink)}</span>` : ''}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${course.meetLink ? `
+                  <button onclick="copyTextToClipboard('${escapeHtml(course.meetLink)}', 'Google Meet link copied!')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50 transition-colors">
+                    Copy Meet Link
+                  </button>
+                  <a href="${escapeHtml(course.meetLink)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs flex items-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/></svg>
+                    <span>Start Google Meet</span>
+                  </a>
+                ` : `
+                  <button onclick="openEditCourseModal('${course.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">
+                    + Attach Google Meet Link
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar for Content -->
+          <div class="p-5 sm:p-6 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Course PDFs &amp; Study Material</h3>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openAddPdfModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs flex items-center gap-1.5 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                  <span>Upload / Attach PDF</span>
+                </button>
+                <button onclick="openAddNoteModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs flex items-center gap-1.5 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"/></svg>
+                  <span>Add Study Note</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PDFs List -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span>Uploaded PDFs &amp; Drive Notes (${course.pdfs.length})</span>
+              </h4>
+              ${course.pdfs.length ? `
+                <div class="grid grid-cols-1 gap-2.5">
+                  ${course.pdfs.map(pdf => `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-colors flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex items-start gap-3 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center shrink-0">
+                          PDF
+                        </div>
+                        <div class="min-w-0 flex-1">
+                          <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(pdf.title)}</p>
+                          <p class="text-xs text-slate-500 truncate">${escapeHtml(pdf.desc || 'PDF Study Material')}</p>
+                          <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-medium">${escapeHtml(pdf.fileSize || 'PDF')}</span>
+                            <span>Added ${escapeHtml(pdf.uploadedAt || '')}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="previewCoursePdf('${course.id}', '${pdf.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors">
+                          View / Download
+                        </button>
+                        <button onclick="deleteCoursePdf('${course.id}', '${pdf.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Remove PDF">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="text-xs text-slate-500 italic p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200">No PDFs attached yet. Click "Upload / Attach PDF" above.</p>
+              `}
+            </div>
+
+            <!-- Study Notes / Announcements List -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span>Written Content, Formula Recaps &amp; Homework (${course.notes.length})</span>
+              </h4>
+              ${course.notes.length ? `
+                <div class="space-y-2.5">
+                  ${course.notes.map(note => `
+                    <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">${escapeHtml(note.tag)}</span>
+                          <h5 class="text-sm font-bold text-slate-900">${escapeHtml(note.title)}</h5>
+                        </div>
+                        <button onclick="deleteCourseNote('${course.id}', '${note.id}')" class="text-xs text-slate-400 hover:text-rose-600">Remove</button>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(note.body)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="text-xs text-slate-500 italic p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200">No written notes added yet.</p>
+              `}
+            </div>
+
+            <!-- Quick Enrolled Students Strip -->
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-slate-600">
+                <strong>Enrolled Students (${enrolledStudents.length}):</strong>
+                ${enrolledStudents.length
+                  ? enrolledStudents.map(s => `<span class="inline-block ml-1.5 px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px] text-slate-800">${escapeHtml(s.name)} (${escapeHtml(s.id)})</span>`).join('')
+                  : '<span class="text-slate-400 ml-1">None yet</span>'}
+              </div>
+              <button onclick="switchTeacherTab('students')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                + Allot Student ID &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // COURSE CRUD & CONTENT HANDLERS
+    // =========================================================
+    function openCreateCourseModal() {
+      document.getElementById('modal-course-title').textContent = 'Create New Course';
+      document.getElementById('course-edit-id').value = '';
+      document.getElementById('form-course').reset();
+      openModal('modal-course');
+    }
+
+    function openEditCourseModal(courseId) {
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+      document.getElementById('modal-course-title').textContent = 'Edit Course & Google Meet Link';
+      document.getElementById('course-edit-id').value = course.id;
+      document.getElementById('course-title').value = course.title;
+      document.getElementById('course-batch').value = course.batch;
+      document.getElementById('course-subject').value = course.subject;
+      document.getElementById('course-desc').value = course.description || '';
+      document.getElementById('course-meet-link').value = course.meetLink || '';
+      document.getElementById('course-meet-topic').value = course.meetTopic || '';
+      document.getElementById('course-meet-time').value = course.meetTime || '';
+      openModal('modal-course');
+    }
+
+    function handleSaveCourse(e) {
+      e.preventDefault();
+      const editId = document.getElementById('course-edit-id').value;
+      const title = document.getElementById('course-title').value.trim();
+      const batch = document.getElementById('course-batch').value.trim();
+      const subject = document.getElementById('course-subject').value.trim();
+      const description = document.getElementById('course-desc').value.trim();
+      const meetLink = document.getElementById('course-meet-link').value.trim();
+      const meetTopic = document.getElementById('course-meet-topic').value.trim();
+      const meetTime = document.getElementById('course-meet-time').value.trim();
+
+      if (editId) {
+        const course = appState.courses.find(c => c.id === editId);
+        if (course) {
+          course.title = title;
+          course.batch = batch;
+          course.subject = subject;
+          course.description = description;
+          course.meetLink = meetLink;
+          course.meetTopic = meetTopic;
+          course.meetTime = meetTime;
+          showToast('Course updated successfully!');
+        }
+      } else {
+        const newCourse = {
+          id: 'crs-' + Date.now().toString(36),
+          title,
+          batch,
+          subject,
+          description,
+          meetLink,
+          meetTopic,
+          meetTime,
+          pdfs: [],
+          notes: []
+        };
+        appState.courses.unshift(newCourse);
+        selectedCourseId = newCourse.id;
+        showToast('New course created!');
+      }
+
+      saveAppState();
+      closeModal('modal-course');
+      renderTeacherDashboard();
+    }
+
+    function deleteCourse(courseId) {
+      appState.courses = appState.courses.filter(c => c.id !== courseId);
+      appState.students.forEach(s => {
+        s.courseIds = s.courseIds.filter(id => id !== courseId);
+      });
+      selectedCourseId = appState.courses[0]?.id || null;
+      saveAppState();
+      renderTeacherDashboard();
+      showToast('Course removed.', 'info');
+    }
+
+    // PDF Upload / Attach Modal
+    function openAddPdfModal() {
+      if (!selectedCourseId) return;
+      document.getElementById('form-add-pdf').reset();
+      pendingUploadedFile = null;
+      document.getElementById('pdf-file-chosen-label').textContent = 'Click to select a .PDF file from your device';
+      switchPdfSourceType('file');
+      openModal('modal-pdf');
+    }
+
+    function switchPdfSourceType(type) {
+      pdfSourceType = type;
+      const tabFile = document.getElementById('pdf-source-tab-file');
+      const tabDrive = document.getElementById('pdf-source-tab-drive');
+      const wrapFile = document.getElementById('pdf-input-file-wrapper');
+      const wrapDrive = document.getElementById('pdf-input-drive-wrapper');
+
+      if (type === 'file') {
+        tabFile.className = 'py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs';
+        tabDrive.className = 'py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+        wrapFile.classList.remove('hidden');
+        wrapDrive.classList.add('hidden');
+      } else {
+        tabDrive.className = 'py-2 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs';
+        tabFile.className = 'py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+        wrapDrive.classList.remove('hidden');
+        wrapFile.classList.add('hidden');
+      }
+    }
+
+    function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.type !== 'application/pdf') {
+        showToast('Please select a valid PDF file.', 'error');
+        event.target.value = '';
+        return;
+      }
+      const sizeKB = Math.round(file.size / 1024);
+      const sizeLabel = sizeKB > 1024 ? (file.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKB + ' KB';
+
+      if (file.size > 2.6 * 1024 * 1024) {
+        showToast('File exceeds 2.5 MB browser limit. Please upload to Google Drive and attach the link!', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingUploadedFile = {
+          dataUrl: e.target.result,
+          fileName: file.name,
+          fileSize: sizeLabel
+        };
+        document.getElementById('pdf-file-chosen-label').textContent = `Selected: ${file.name} (${sizeLabel})`;
+        if (!document.getElementById('pdf-title').value.trim()) {
+          document.getElementById('pdf-title').value = file.name;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSavePdf(e) {
+      e.preventDefault();
+      const course = appState.courses.find(c => c.id === selectedCourseId);
+      if (!course) return;
+
+      const title = document.getElementById('pdf-title').value.trim();
+      const desc = document.getElementById('pdf-desc').value.trim();
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+
+      if (pdfSourceType === 'file') {
+        if (!pendingUploadedFile) {
+          showToast('Please choose a PDF file first or switch to Google Drive Link.', 'error');
+          return;
+        }
+        course.pdfs.unshift({
+          id: 'pdf-' + Date.now().toString(36),
+          title,
+          sourceType: 'file',
+          url: pendingUploadedFile.dataUrl,
+          fileSize: pendingUploadedFile.fileSize,
+          desc,
+          uploadedAt: today
+        });
+      } else {
+        const driveUrl = document.getElementById('pdf-drive-url').value.trim();
+        if (!driveUrl) {
+          showToast('Please enter a valid Google Drive link.', 'error');
+          return;
+        }
+        course.pdfs.unshift({
+          id: 'pdf-' + Date.now().toString(36),
+          title,
+          sourceType: 'drive',
+          url: driveUrl,
+          fileSize: 'Google Drive Link',
+          desc,
+          uploadedAt: today
+        });
+      }
+
+      saveAppState();
+      closeModal('modal-pdf');
+      renderTeacherDashboard();
+      showToast('PDF added to course!');
+    }
+
+    function deleteCoursePdf(courseId, pdfId) {
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+      course.pdfs = course.pdfs.filter(p => p.id !== pdfId);
+      saveAppState();
+      renderTeacherDashboard();
+      showToast('PDF removed.', 'info');
+    }
+
+    function previewCoursePdf(courseId, pdfId) {
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+      const pdf = course.pdfs.find(p => p.id === pdfId);
+      if (!pdf) return;
+
+      document.getElementById('preview-pdf-title').textContent = pdf.title;
+      document.getElementById('preview-pdf-meta').textContent = `${course.title} • ${pdf.fileSize || 'PDF'}`;
+
+      const dlBtn = document.getElementById('preview-pdf-download-btn');
+      const bodyEl = document.getElementById('preview-pdf-body');
+
+      if (pdf.sourceType === 'file' && pdf.url) {
+        dlBtn.href = pdf.url;
+        dlBtn.setAttribute('download', pdf.title.endsWith('.pdf') ? pdf.title : pdf.title + '.pdf');
+        bodyEl.innerHTML = `<iframe src="${pdf.url}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+      } else if (pdf.sourceType === 'drive' && pdf.url) {
+        dlBtn.href = pdf.url;
+        dlBtn.removeAttribute('download');
+        // Convert standard Google Drive view link to preview embed if possible
+        const embedUrl = pdf.url.includes('/view') ? pdf.url.replace('/view', '/preview') : pdf.url;
+        bodyEl.innerHTML = `
+          <div class="w-full h-full flex flex-col gap-3">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+              <span>External Google Drive PDF: If preview is restricted by browser frame policy, click <strong>Download / Open</strong> above.</span>
+            </div>
+            <iframe src="${escapeHtml(embedUrl)}" class="w-full flex-1 rounded-xl border border-slate-300 bg-white"></iframe>
+          </div>
+        `;
+      } else {
+        // Sample built-in document preview + downloadable text/pdf blob
+        const blob = new Blob([pdf.sampleContent || pdf.title], { type: 'text/plain;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        dlBtn.href = blobUrl;
+        dlBtn.setAttribute('download', pdf.title.replace('.pdf', '.txt'));
+        bodyEl.innerHTML = `
+          <div class="max-w-2xl w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs">Sample Study Sheet Preview</span>
+              <span class="text-xs text-slate-400">${escapeHtml(pdf.uploadedAt || '')}</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900">${escapeHtml(pdf.title)}</h4>
+            <pre class="whitespace-pre-wrap font-sans text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">${escapeHtml(pdf.sampleContent || pdf.desc)}</pre>
+          </div>
+        `;
+      }
+
+      openModal('modal-pdf-preview');
+    }
+
+    // Study Notes Modal
+    function openAddNoteModal() {
+      if (!selectedCourseId) return;
+      document.getElementById('note-title').value = '';
+      document.getElementById('note-body').value = '';
+      openModal('modal-note');
+    }
+
+    function handleSaveNote(e) {
+      e.preventDefault();
+      const course = appState.courses.find(c => c.id === selectedCourseId);
+      if (!course) return;
+
+      const title = document.getElementById('note-title').value.trim();
+      const tag = document.getElementById('note-tag').value;
+      const body = document.getElementById('note-body').value.trim();
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+
+      course.notes.unshift({
+        id: 'note-' + Date.now().toString(36),
+        title,
+        tag,
+        body,
+        createdAt: today
+      });
+
+      saveAppState();
+      closeModal('modal-note');
+      renderTeacherDashboard();
+      showToast('Study note published to course!');
+    }
+
+    function deleteCourseNote(courseId, noteId) {
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+      course.notes = course.notes.filter(n => n.id !== noteId);
+      saveAppState();
+      renderTeacherDashboard();
+      showToast('Study note removed.', 'info');
+    }
+
+    // =========================================================
+    // STUDENT ID GENERATOR & ALLOTMENT
+    // =========================================================
+    function generateUniqueStudentId(prefix) {
+      let candidate = '';
+      do {
+        const randNum = Math.floor(1000 + Math.random() * 9000);
+        candidate = `${prefix}-${randNum}`;
+      } while (appState.students.some(s => s.id === candidate));
+      return candidate;
+    }
+
+    function refreshPreviewStudentId() {
+      const prefix = document.getElementById('stu-prefix').value || 'STU-2026';
+      document.getElementById('preview-student-id').textContent = generateUniqueStudentId(prefix);
+    }
+
+    function renderStudentCourseCheckboxes() {
+      const container = document.getElementById('student-course-checkboxes');
+      if (!appState.courses.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Create a course first before enrolling students.</p>`;
+        return;
+      }
+      container.innerHTML = appState.courses.map((c, idx) => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer transition-colors">
+          <input type="checkbox" name="allot-course" value="${c.id}" ${idx === 0 ? 'checked' : ''} class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500" />
+          <div class="text-xs">
+            <span class="font-semibold text-slate-800 block">${escapeHtml(c.title)}</span>
+            <span class="text-slate-500">${escapeHtml(c.batch)}</span>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function handleCreateStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('stu-name').value.trim();
+      const contact = document.getElementById('stu-contact').value.trim();
+      const uniqueId = document.getElementById('preview-student-id').textContent.trim();
+      const selectedCheckboxes = Array.from(document.querySelectorAll('input[name="allot-course"]:checked')).map(cb => cb.value);
+
+      if (!selectedCheckboxes.length) {
+        showToast('Please select at least one course to allot to the student.', 'error');
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+      appState.students.unshift({
+        id: uniqueId,
+        name,
+        contact,
+        courseIds: selectedCheckboxes,
+        active: true,
+        createdAt: today
+      });
+
+      saveAppState();
+      document.getElementById('form-create-student').reset();
+      refreshPreviewStudentId();
+      renderStudentCourseCheckboxes();
+      renderStudentsDirectory();
+      renderTeacherStats();
+      renderCourseList();
+      showToast(`Student ID ${uniqueId} allotted to ${name}!`);
+    }
+
+    function renderStudentsDirectory() {
+      const container = document.getElementById('students-directory-list');
+      const query = (document.getElementById('student-search-input')?.value || '').toLowerCase().trim();
+
+      const filtered = appState.students.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.id.toLowerCase().includes(query) ||
+        (s.contact && s.contact.toLowerCase().includes(query))
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No matching student records found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(stu => {
+        const courseBadges = stu.courseIds.map(cid => {
+          const c = appState.courses.find(item => item.id === cid);
+          return c ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(c.title)}</span>` : '';
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-2xl border ${stu.active ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50 opacity-75'} space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">${escapeHtml(stu.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${stu.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                    ${stu.active ? 'Active' : 'Revoked'}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500">${escapeHtml(stu.contact || 'Enrolled Student')} &bull; Added ${escapeHtml(stu.createdAt)}</p>
+              </div>
+
+              <!-- Unique ID Pill + Copy -->
+              <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                <span class="font-mono text-xs font-bold text-indigo-700">${escapeHtml(stu.id)}</span>
+                <button onclick="copyTextToClipboard('${escapeHtml(stu.id)}', 'Copied ID: ${escapeHtml(stu.id)}')" class="p-1 rounded hover:bg-white text-slate-600 hover:text-indigo-700" title="Copy Student ID">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${courseBadges || '<span class="text-xs text-slate-400 italic">No courses allotted</span>'}
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyStudentInviteMessage('${stu.id}')" class="px-2.5 py-1 rounded-lg font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+                  Copy Invite Message
+                </button>
+                <button onclick="openEditStudentModal('${stu.id}')" class="px-2.5 py-1 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                  Allot Courses
+                </button>
+                <button onclick="quickPreviewAsStudent('${stu.id}')" class="px-2.5 py-1 rounded-lg font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors">
+                  Test Login &rarr;
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="toggleStudentStatus('${stu.id}')" class="text-slate-500 hover:text-amber-700 font-medium">
+                  ${stu.active ? 'Revoke' : 'Activate'}
+                </button>
+                <button onclick="deleteStudent('${stu.id}')" class="text-slate-400 hover:text-rose-600 font-medium">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyStudentInviteMessage(stuId) {
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) return;
+      const courseNames = stu.courseIds
+        .map(cid => appState.courses.find(c => c.id === cid)?.title)
+        .filter(Boolean)
+        .join(', ');
+
+      const msg = `Hello ${stu.name},\nYou have been enrolled in Amplitude Eduhub (${courseNames || 'Physics Batch'}).\n\nYour Unique Student ID: ${stu.id}\n\nOpen the Student Portal and enter your Unique ID to access PDF notes, study material, and Google Meet live class links.\n\nFor help or enquiries, contact Amplitude Eduhub: 9045261027`;
+      copyTextToClipboard(msg, 'Formatted WhatsApp/Email invite copied!');
+    }
+
+    function openEditStudentModal(stuId) {
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) return;
+      document.getElementById('edit-stu-id').value = stu.id;
+      document.getElementById('edit-stu-subtitle').textContent = `${stu.name} (${stu.id})`;
+
+      document.getElementById('edit-stu-course-checkboxes').innerHTML = appState.courses.map(c => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-white cursor-pointer">
+          <input type="checkbox" name="edit-stu-course" value="${c.id}" ${stu.courseIds.includes(c.id) ? 'checked' : ''} class="mt-0.5 rounded text-indigo-600" />
+          <div class="text-xs">
+            <span class="font-semibold text-slate-800 block">${escapeHtml(c.title)}</span>
+            <span class="text-slate-500">${escapeHtml(c.batch)}</span>
+          </div>
+        </label>
+      `).join('');
+
+      openModal('modal-edit-student');
+    }
+
+    function handleUpdateStudentCourses(e) {
+      e.preventDefault();
+      const stuId = document.getElementById('edit-stu-id').value;
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) return;
+
+      stu.courseIds = Array.from(document.querySelectorAll('input[name="edit-stu-course"]:checked')).map(cb => cb.value);
+      saveAppState();
+      closeModal('modal-edit-student');
+      renderStudentsDirectory();
+      renderCourseList();
+      renderSelectedCourseWorkspace();
+      showToast('Student course allotment updated!');
+    }
+
+    function toggleStudentStatus(stuId) {
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) return;
+      stu.active = !stu.active;
+      saveAppState();
+      renderStudentsDirectory();
+      renderTeacherStats();
+      showToast(stu.active ? 'Student ID activated.' : 'Student ID access revoked.', 'info');
+    }
+
+    function deleteStudent(stuId) {
+      appState.students = appState.students.filter(s => s.id !== stuId);
+      saveAppState();
+      renderStudentsDirectory();
+      renderTeacherStats();
+      renderCourseList();
+      showToast('Student record deleted.', 'info');
+    }
+
+    function quickPreviewAsStudent(stuId) {
+      loggedInStudentId = stuId;
+      switchAppMode('student');
+    }
+
+    // =========================================================
+    // RENDER STUDENT PORTAL
+    // =========================================================
+    function renderStudentPortal() {
+      const loginScreen = document.getElementById('student-login-screen');
+      const dashScreen = document.getElementById('student-dashboard-screen');
+
+      // Render demo ID chips
+      const chipsContainer = document.getElementById('demo-student-id-chips');
+      const activeList = appState.students.filter(s => s.active);
+      chipsContainer.innerHTML = activeList.length
+        ? activeList.map(s => `
+            <button type="button" onclick="fillAndLoginStudent('${escapeHtml(s.id)}')" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-mono text-xs font-semibold transition-colors">
+              ${escapeHtml(s.id)} (${escapeHtml(s.name.split(' ')[0])})
+            </button>
+          `).join('')
+        : `<span class="text-xs text-slate-400">No active student IDs available</span>`;
+
+      const student = appState.students.find(s => s.id === loggedInStudentId && s.active);
+      if (!student) {
+        loggedInStudentId = null;
+        loginScreen.classList.remove('hidden');
+        dashScreen.classList.add('hidden');
+        return;
+      }
+
+      loginScreen.classList.add('hidden');
+      dashScreen.classList.remove('hidden');
+
+      const initials = student.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('stu-dash-avatar').textContent = initials || 'ST';
+      document.getElementById('stu-dash-name').textContent = student.name;
+      document.getElementById('stu-dash-id-badge').textContent = student.id;
+
+      const enrolledCourses = appState.courses.filter(c => student.courseIds.includes(c.id));
+      document.getElementById('stu-dash-meta').textContent = `${student.contact ? student.contact + ' • ' : ''}Enrolled in ${enrolledCourses.length} Course${enrolledCourses.length === 1 ? '' : 's'}`;
+
+      if (!enrolledCourses.length) {
+        document.getElementById('stu-course-pills').innerHTML = '';
+        document.getElementById('stu-active-course-view').innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">No courses are currently allotted to your ID.</p>
+            <p class="text-xs text-slate-500 mt-1">Please contact your instructor to assign your batch.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!selectedStudentCourseId || !enrolledCourses.some(c => c.id === selectedStudentCourseId)) {
+        selectedStudentCourseId = enrolledCourses[0].id;
+      }
+
+      // Course switcher pills
+      document.getElementById('stu-course-pills').innerHTML = enrolledCourses.map(c => {
+        const active = c.id === selectedStudentCourseId;
+        return `
+          <button onclick="selectStudentCourse('${c.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+            active
+              ? 'bg-indigo-600 text-white shadow-xs'
+              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+          }">
+            ${escapeHtml(c.title)}
+          </button>
+        `;
+      }).join('');
+
+      renderStudentCourseDetail(enrolledCourses.find(c => c.id === selectedStudentCourseId));
+    }
+
+    function selectStudentCourse(courseId) {
+      selectedStudentCourseId = courseId;
+      renderStudentPortal();
+    }
+
+    function renderStudentCourseDetail(course) {
+      const container = document.getElementById('stu-active-course-view');
+      if (!course) return;
+
+      container.innerHTML = `
+        <!-- Prominent Live Google Meet Banner -->
+        <div class="rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 text-white p-6 sm:p-7 shadow-sm flex flex-wrap items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Live Interactive Class via Google Meet</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(course.meetTopic || course.title)}</h2>
+            <p class="text-xs sm:text-sm text-indigo-100">
+              Batch: <strong>${escapeHtml(course.batch)}</strong> &bull; Next Session: <strong>${escapeHtml(course.meetTime || 'Check class announcements')}</strong>
+            </p>
+          </div>
+
+          <div>
+            ${course.meetLink ? `
+              <a href="${escapeHtml(course.meetLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-md transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/></svg>
+                <span>Join Google Meet Live</span>
+              </a>
+            ` : `
+              <span class="inline-block px-4 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-indigo-100">Meet link will be updated soon</span>
+            `}
+          </div>
+        </div>
+
+        <!-- Two Column Content: PDFs & Study Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- PDFs & Worksheets -->
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Downloadable PDF Notes &amp; Worksheets (${course.pdfs.length})</h3>
+            ${course.pdfs.length ? `
+              <div class="space-y-3">
+                ${course.pdfs.map(pdf => `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0 flex-1">
+                      <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 border border-rose-100 font-extrabold text-xs flex items-center justify-center shrink-0">
+                        PDF
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(pdf.title)}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(pdf.desc || 'Course Study Material')}</p>
+                        <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-slate-100 text-[11px] font-medium text-slate-600">${escapeHtml(pdf.fileSize || 'PDF')} &bull; ${escapeHtml(pdf.uploadedAt || '')}</span>
+                      </div>
+                    </div>
+                    <button onclick="previewCoursePdf('${course.id}', '${pdf.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs shrink-0 transition-colors">
+                      View / Download PDF
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
+                No PDFs uploaded for this course yet.
+              </div>
+            `}
+          </div>
+
+          <!-- Class Notes & Homework -->
+          <div class="lg:col-span-5 space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Class Notes &amp; Announcements (${course.notes.length})</h3>
+            ${course.notes.length ? `
+              <div class="space-y-3">
+                ${course.notes.map(note => `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(note.tag)}</span>
+                      <span class="text-[11px] text-slate-400">${escapeHtml(note.createdAt || '')}</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-900">${escapeHtml(note.title)}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(note.body)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
+                No class announcements posted yet.
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const inputId = document.getElementById('student-login-id-input').value.trim().toUpperCase();
+      const errEl = document.getElementById('student-login-error');
+      const found = appState.students.find(s => s.id.toUpperCase() === inputId && s.active);
+
+      if (!found) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      loggedInStudentId = found.id;
+      selectedStudentCourseId = null;
+      renderStudentPortal();
+      showToast(`Welcome back, ${found.name}!`);
+    }
+
+    function fillAndLoginStudent(id) {
+      document.getElementById('student-login-id-input').value = id;
+      document.getElementById('student-login-error').classList.add('hidden');
+      loggedInStudentId = id;
+      selectedStudentCourseId = null;
+      renderStudentPortal();
+    }
+
+    function logoutStudent() {
+      loggedInStudentId = null;
+      selectedStudentCourseId = null;
+      document.getElementById('student-login-id-input').value = '';
+      renderStudentPortal();
+    }
+
+    // =========================================================
+    // MODAL & RESET HELPERS
+    // =========================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openResetConfirmModal() {
+      openModal('modal-reset-confirm');
+    }
+
+    function confirmResetDemoData() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      selectedCourseId = appState.courses[0].id;
+      loggedInStudentId = null;
+      saveAppState();
+      closeModal('modal-reset-confirm');
+      renderTeacherDashboard();
+      if (activeMode === 'student') renderStudentPortal();
+      showToast('Demo data restored!');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTeacherDashboard();
+      refreshPreviewStudentId();
+    });
+  </script>
+</body>
+</html>
